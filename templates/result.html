@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+<div class="row justify-content-center">
+<div class="col-md-10">
+
+<div class="card shadow-lg p-4">
+
+<h2 class="text-center mb-4">Analysis Result</h2>
+
+<div class="row text-center mb-3">
+<div class="col"><b>Model</b><br>{{ model }}</div>
+<div class="col"><b>Risk</b><br>
+<span class="badge {% if risk=='HIGH' %}bg-danger{% elif risk=='MODERATE' %}bg-warning{% else %}bg-success{% endif %}">
+{{ risk }}
+</span>
+</div>
+</div>
+
+<div class="row text-center mb-4">
+<div class="col">Total Minutes<br><b>{{ total }}</b></div>
+<div class="col">Apnea Minutes<br><b>{{ apnea_events }}</b></div>
+<div class="col">Apnea %<br><b>{{ apnea_ratio }}%</b></div>
+</div>
+
+<hr>
+
+<h5 class="text-center">Probability Statistics</h5>
+<div class="row text-center mb-4">
+<div class="col">Mean<br><b>{{ prob_stats.mean }}</b></div>
+<div class="col">Max<br><b>{{ prob_stats.max }}</b></div>
+<div class="col">Std Dev<br><b>{{ prob_stats.std }}</b></div>
+<div class="col">Threshold<br><b>{{ prob_stats.threshold }}</b></div>
+</div>
+
+<hr>
+
+<img src="{{ url_for('static', filename='hr_plot.png') }}" class="img-fluid mb-3">
+<img src="{{ url_for('static', filename='spo2_plot.png') }}" class="img-fluid mb-3">
+<img src="{{ url_for('static', filename='prob_plot.png') }}" class="img-fluid mb-3">
+<img src="{{ url_for('static', filename='burden_plot.png') }}" class="img-fluid mb-3">
+
+<a href="/" class="btn btn-outline-primary w-100">Analyze Another</a>
+
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
