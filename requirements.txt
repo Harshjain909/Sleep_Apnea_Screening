@@ -5,5 +5,8 @@ matplotlib
 joblib
 xgboost
 scikit-learn==1.2.2
+numpy<2
+
+
 
 
